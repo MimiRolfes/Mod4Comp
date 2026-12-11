@@ -88,10 +88,16 @@ function m4c_script_url( $name ) {
 	return get_template_directory_uri() . ( file_exists( $min ) ? '/js/' . $name . '.min.js' : '/js/src/' . $name . '.js' );
 }
 
+/** Version = Änderungszeit, damit Browser nach jeder Änderung das neue Skript laden. */
+function m4c_script_ver( $name ) {
+	$min = get_template_directory() . '/js/' . $name . '.min.js';
+	return file_exists( $min ) ? (string) filemtime( $min ) : wp_get_theme()->get( 'Version' );
+}
+
 /** Karussell-Skript nur laden, wo ein Karussell ist (FAU: nur laden, wo benötigt). */
 function m4c_enqueue_features( $content ) {
 	if ( false !== strpos( $content, 'sp-carousel' ) ) {
-		wp_enqueue_script( 'm4c-carousel', m4c_script_url( 'carousel' ), array(), wp_get_theme()->get( 'Version' ), true );
+		wp_enqueue_script( 'm4c-carousel', m4c_script_url( 'carousel' ), array(), m4c_script_ver( 'carousel' ), true );
 	}
 	return $content;
 }
@@ -99,9 +105,9 @@ add_filter( 'render_block', 'm4c_enqueue_features', 20 );
 
 function m4c_enqueue_assets() {
 	wp_enqueue_style( 'm4c-style', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
-	wp_enqueue_script( 'm4c-script', m4c_script_url( 'mod4comp' ), array(), wp_get_theme()->get( 'Version' ), true );
+	wp_enqueue_script( 'm4c-script', m4c_script_url( 'mod4comp' ), array(), m4c_script_ver( 'mod4comp' ), true );
 	if ( is_front_page() ) {
-		wp_enqueue_script( 'm4c-intro', m4c_script_url( 'intro' ), array(), wp_get_theme()->get( 'Version' ), true );
+		wp_enqueue_script( 'm4c-intro', m4c_script_url( 'intro' ), array(), m4c_script_ver( 'intro' ), true );
 	}
 }
 
@@ -118,6 +124,12 @@ function m4c_intro_guard() {
 	echo "<script>(function(){try{if(sessionStorage.getItem('m4c-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){return;}document.documentElement.classList.add('intro-on');})();</script>\n";
 }
 add_action( 'wp_head', 'm4c_intro_guard', 1 );
+
+/** Beim Neuladen Seite kurz unsichtbar, bis mod4comp.js die Scroll-Position gesetzt hat (kein Springen). */
+function m4c_scroll_guard() {
+	echo "<script>(function(){try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&!location.hash&&+sessionStorage.getItem('m4c-scroll:'+location.pathname)){var r=document.documentElement;r.classList.add('m4c-restoring');setTimeout(function(){r.classList.remove('m4c-restoring');},1500);}}catch(e){}})();</script>\n";
+}
+add_action( 'wp_head', 'm4c_scroll_guard', 1 );
 
 function m4c_intro_markup() {
 	if ( is_front_page() ) {

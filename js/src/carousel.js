@@ -171,6 +171,30 @@
     moveTo(startOffset - dx);
   }, { passive: false });
 
+  // Mit der Maus ziehen
+  var mouseDown = false;
+  section.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    mouseDown = true;
+    startX = e.clientX;
+    startOffset = offset;
+    dragged = false;
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!mouseDown) return;
+    var dx = e.clientX - startX;
+    if (!dragged && Math.abs(dx) < 5) return;
+    dragged = true;
+    section.classList.add('is-dragging');
+    pauseBriefly();
+    moveTo(startOffset - dx);
+  });
+  window.addEventListener('mouseup', function () {
+    mouseDown = false;
+    section.classList.remove('is-dragging');
+  });
+  section.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
   function frame(t) {
     var dt = last ? Math.min(t - last, 100) / 1000 : 0;
     last = t;

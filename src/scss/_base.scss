@@ -26,6 +26,7 @@
 /* Kein Browser-Scrollbalken (verschiebt sonst das Layout, z. B. nach der Start-Animation);
    stattdessen ein schmaler Balken, der nur beim Scrollen erscheint (mod4comp.js) */
 html { scrollbar-width: none; }
+html.m4c-restoring body { visibility: hidden; } /* siehe m4c_scroll_guard() */
 html::-webkit-scrollbar { display: none; }
 .scroll-thumb {
   position: fixed;

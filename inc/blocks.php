@@ -83,3 +83,15 @@ function m4c_add_lang_attribute( $content ) {
 	return $p->get_updated_html();
 }
 add_filter( 'render_block', 'm4c_add_lang_attribute', 10 );
+
+/** Teamkarte: Foto, optional Position (EN/DE), Name als Link, Einrichtung. */
+function m4c_team_card( $photo, $name, $inst, $url = '#', $role = null ) {
+	m4c_open( 'team-card' );
+	m4c_image( 'images/team/' . $photo . '.jpg', 'team-photo' );
+	if ( $role ) {
+		m4c_i18n( $role[0], $role[1], 'p', 'team-role' );
+	}
+	m4c_block( '<a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a>', 'h3', 'team-name' );
+	m4c_block( $inst, 'p', 'team-inst' );
+	m4c_close();
+}

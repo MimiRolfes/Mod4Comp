@@ -1,7 +1,21 @@
 // Basis-Skript (jede Seite): Menü und Sprachumschalter.
 
-// Neu laden startet oben, nicht an der zuletzt gescrollten Stelle
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// Neu laden behält die Scroll-Position (Safari springt sonst nach oben).
+// Erstes Öffnen startet oben, weil nur bei "reload" wiederhergestellt wird.
+(function keepScrollOnReload() {
+  var key = 'm4c-scroll:' + location.pathname;
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(key, String(window.scrollY)); } catch (e) {}
+  });
+  var root = document.documentElement;
+  if (!nav || nav.type !== 'reload' || location.hash) return;
+  var y = 0;
+  try { y = +sessionStorage.getItem(key) || 0; } catch (e) {}
+  if (y) window.scrollTo({ top: y, behavior: 'instant' });
+  root.classList.remove('m4c-restoring');
+})();
 
 // Scrollbalken, der nur beim Scrollen erscheint und kein Layout verschiebt
 (function initScrollThumb() {

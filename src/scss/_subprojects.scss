@@ -11,7 +11,9 @@
     var(--ink);
 }
 
-.subprojects { touch-action: pan-y; } /* waagerechtes Wischen übernimmt carousel.js, senkrecht scrollt die Seite */
+.subprojects { touch-action: pan-y; }
+.sp-carousel { cursor: grab; }
+.subprojects.is-dragging, .subprojects.is-dragging * { cursor: grabbing; user-select: none; } /* waagerechtes Wischen übernimmt carousel.js, senkrecht scrollt die Seite */
 
 .sp-head .heading { font-size: 46px; }
 
