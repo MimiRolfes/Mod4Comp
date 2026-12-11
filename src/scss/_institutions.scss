@@ -1,0 +1,55 @@
+/* FORSCHUNGSEINRICHTUNGEN — drei Karten, Logo oben, Name unten */
+
+.institutions {
+  /* kein eigener Vollbild-Abschnitt: schließt direkt ans Team an */
+  min-height: 0;
+  padding-top: 40px;
+  background: var(--page);
+}
+.institutions .heading { font-size: 46px; margin-bottom: 56px; }
+
+.inst-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.inst-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--greige);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.inst-card:hover,
+.inst-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(11, 21, 48, 0.12);
+}
+
+.inst-logo img { height: 44px; width: auto; }
+/* ohne Logo: Platzhalter-Fläche (Bildblock wird ohne Datei nicht ausgegeben) */
+.inst-card:not(:has(.inst-logo))::before {
+  content: "";
+  width: 88px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(11, 21, 48, 0.1);
+}
+
+.inst-name { font-family: var(--fh); font-weight: 400; font-size: 20px; line-height: 1.2; }
+.inst-name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.inst-name a:focus-visible { outline: none; }
+.inst-card:has(a:focus-visible) { outline: 2px solid var(--green); outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .inst-grid { grid-template-columns: 1fr; }
+  .inst-card { min-height: 140px; }
+}
+@media (max-width: 700px) {
+  .institutions .heading { font-size: 30px; margin-bottom: 36px; }
+}

@@ -118,3 +118,22 @@ foreach ( $m4c_people as $m4c_group => $m4c_list ) {
 
 m4c_close();
 m4c_close( 'section' );
+
+/* ───────────── FORSCHUNGSEINRICHTUNGEN ───────────── */
+m4c_open( 'section institutions', 'section', 'institutions' );
+m4c_open( 'container' );
+m4c_i18n( 'Research <span class="accent">institutions</span>', 'Beteiligte <span class="accent">Forschungseinrichtungen</span>', 'h2', 'heading' );
+m4c_open( 'inst-grid' );
+foreach ( array(
+	array( 'fau', 'FAU Erlangen-Nürnberg', 'https://www.fau.de/' ),
+	array( 'tud', 'TU Dresden', 'https://tu-dresden.de/' ),
+	array( 'fzj', 'Forschungszentrum Jülich', 'https://www.fz-juelich.de/' ),
+) as $m4c_i ) {
+	m4c_open( 'inst-card' );
+	m4c_image( 'images/partners/' . $m4c_i[0] . '.svg', 'inst-logo' );
+	m4c_block( '<a href="' . esc_url( $m4c_i[2] ) . '">' . esc_html( $m4c_i[1] ) . '</a>', 'h3', 'inst-name' );
+	m4c_close();
+}
+m4c_close();
+m4c_close();
+m4c_close( 'section' );

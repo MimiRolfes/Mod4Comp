@@ -1,0 +1,65 @@
+/* FOOTER — dunkel, Marke links, Seiten + Partner, unten Copyright und Rechtstexte (Figma) */
+
+.site-footer {
+  padding: 72px 0 32px;
+  a { transition: color var(--t); }
+  a:hover { color: var(--leaf); }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 200px 240px;
+  gap: 48px;
+}
+
+.footer-brand { display: flex; gap: 20px; align-items: flex-start; }
+.footer-logo img { width: 52px; height: auto; }
+.footer-title {
+  margin-bottom: 10px;
+  font-family: var(--fh);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.footer-tagline { font-size: 13px; line-height: 1.55; opacity: 0.7; }
+
+.footer-col {
+  .label { font-size: 11px; margin-bottom: 14px; }
+  p:not(.label) { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(246, 245, 241, 0.15);
+  font-family: var(--fm);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-copy { opacity: 0.6; text-transform: none; letter-spacing: 0.04em; }
+.footer-legal {
+  display: flex;
+  gap: 10px;
+  p { opacity: 0.6; }
+  p:hover { opacity: 1; }
+  p::after { margin-left: 10px; }
+}
+/* Trennpunkt nur zwischen sichtbaren Links (jeder Link existiert je Sprache) */
+html[data-lang="en"] .footer-legal p.lang-en:has(~ p.lang-en)::after,
+html[data-lang="de"] .footer-legal p.lang-de:has(~ p.lang-de)::after { content: "·"; }
+
+@media (max-width: 1000px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .footer-legal { flex-wrap: wrap; }
+}
