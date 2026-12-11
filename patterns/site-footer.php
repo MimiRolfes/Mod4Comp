@@ -77,6 +77,19 @@ m4c_close();
 
 m4c_open( 'container footer-bottom' );
 m4c_block( '© ' . gmdate( 'Y' ) . ' Mod4Comp', 'p', 'footer-copy' );
+
+m4c_open( 'footer-credit-row' );
+m4c_i18n( 'Design by Milena Rolfes', 'Design von Milena Rolfes', 'p', 'footer-credit' );
+?>
+<!-- wp:social-links {"openInNewTab":true,"className":"is-style-logos-only footer-social"} -->
+<ul class="wp-block-social-links is-style-logos-only footer-social"><!-- wp:social-link {"url":"https://github.com/MimiRolfes","service":"github","label":"GitHub"} /-->
+
+<!-- wp:social-link {"url":"https://milenarolfes.framer.website","service":"chain","label":"Portfolio"} /-->
+
+<!-- wp:social-link {"url":"mailto:milena.rolfes@web.de","service":"mail","label":"E-Mail"} /--></ul>
+<!-- /wp:social-links -->
+<?php
+m4c_close();
 m4c_open( 'footer-legal' );
 foreach ( $m4c_legal as $m4c_l ) {
 	m4c_footer_link( $m4c_l[0], $m4c_l[1], $m4c_l[2] );
