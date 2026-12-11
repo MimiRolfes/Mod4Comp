@@ -23,6 +23,24 @@
 
 /* overscroll-behavior-x: kein "Zurück zur vorherigen Seite" beim seitlichen Wischen (Mac-Trackpad),
    sonst springt der Browser beim Wischen durchs Teilprojekte-Karussell zurück */
+/* Kein Browser-Scrollbalken (verschiebt sonst das Layout, z. B. nach der Start-Animation);
+   stattdessen ein schmaler Balken, der nur beim Scrollen erscheint (mod4comp.js) */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.scroll-thumb {
+  position: fixed;
+  top: 0;
+  right: 3px;
+  z-index: 900;
+  width: 6px;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.6); /* sichtbar auf Beige und auf Dunkel */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.scroll-thumb.is-on { opacity: 1; transition-duration: 0.1s; }
+
 html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 110px; overscroll-behavior-x: none; }
 body {
   background: var(--page);

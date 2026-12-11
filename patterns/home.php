@@ -84,3 +84,40 @@ foreach ( m4c_subprojects() as $m4c_n => $m4c_sp ) {
 m4c_close();
 m4c_close();
 m4c_close( 'section' );
+
+/* ───────────── TEAM ───────────── */
+m4c_open( 'section team', 'section', 'team' );
+m4c_open( 'container' );
+m4c_i18n( 'The people behind <span class="accent">Mod4Comp</span>', 'Die Menschen hinter <span class="accent">Mod4Comp</span>', 'h2', 'heading' );
+m4c_open( 'team-lead' );
+m4c_image( 'images/team/fey.jpg', 'team-photo' );
+m4c_open( 'team-lead-text' );
+m4c_i18n( '/ Spokesperson', '/ Sprecher', 'p', 'label label--green' );
+m4c_block( '<a href="https://www.esi.fau.de/faudir/prof-dr-ing-dietmar-fey/">Prof. Dr. Dietmar Fey</a>', 'h3', 'team-name' );
+m4c_i18n( 'Computer Architecture, FAU', 'Rechnerarchitektur, FAU', 'p', 'team-inst' );
+m4c_close();
+m4c_close();
+
+m4c_open( 'team-grid' );
+foreach ( array(
+	array( 'hager', 'Dr. Georg Hager', 'NHR@FAU', 'https://hpc.fau.de/person/georg-hager/' ),
+	array( 'wellein', 'Prof. Gerhard Wellein', 'FAU', 'https://hpc.fau.de/faudir/prof-dr-gerhard-wellein/' ),
+	array( 'afzal', 'Dr. Ayesha Afzal', 'FAU', 'https://hpc.fau.de/faudir/ayesha-afzal' ),
+	array( 'kunkel', 'Dr. Susanne Kunkel', 'FZ Jülich', 'https://www.fz-juelich.de/profile/kunkel_su' ),
+	array( 'diesmann', 'Prof. Dr. Markus Diesmann', 'FZ Jülich', 'https://www.fz-juelich.de/profile/diesmann_m' ),
+	array( 'nagel', 'Prof. Dr. Wolfgang Nagel', 'TU Dresden', 'https://tu-dresden.de/cids/center/kontakt/wolfgang_nagel' ),
+	array( 'schoene', 'Dr. Robert Schöne', 'TU Dresden', 'https://tu-dresden.de/zih/das-department/struktur/robert-schoene' ),
+	array( 'mayr', 'Prof. Dr. Christian Mayr', 'TU Dresden', 'https://tu-dresden.de/ing/elektrotechnik/iee/hpsn/die-professur/inhaber' ),
+	array( 'partzsch', 'Dr. Johannes Partzsch', 'TU Dresden', 'https://tu-dresden.de/ing/elektrotechnik/iee/hpsn/die-professur/beschaeftigte#ck_partzsch' ),
+	array( 'goehringer', 'Prof. Dr. Diana Göhringer', 'TU Dresden', 'https://tu-dresden.de/ing/informatik/ti/ads/die-professur/Team/prof-dr-ing-diana-goehringer' ),
+) as $m4c_p ) {
+	m4c_open( 'team-card' );
+	m4c_image( 'images/team/' . $m4c_p[0] . '.jpg', 'team-photo' );
+	m4c_block( '<a href="' . esc_url( $m4c_p[3] ) . '">' . esc_html( $m4c_p[1] ) . '</a>', 'h3', 'team-name' );
+	m4c_block( $m4c_p[2], 'p', 'team-inst' );
+	m4c_close();
+}
+
+m4c_close();
+m4c_close();
+m4c_close( 'section' );

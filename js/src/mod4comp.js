@@ -1,5 +1,29 @@
 // Basis-Skript (jede Seite): Menü und Sprachumschalter.
 
+// Neu laden startet oben, nicht an der zuletzt gescrollten Stelle
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+// Scrollbalken, der nur beim Scrollen erscheint und kein Layout verschiebt
+(function initScrollThumb() {
+  var thumb = document.createElement('div');
+  var hide;
+  thumb.className = 'scroll-thumb';
+  thumb.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(thumb);
+
+  window.addEventListener('scroll', function () {
+    var vh = window.innerHeight;
+    var total = document.documentElement.scrollHeight;
+    if (total <= vh) return;
+    var h = Math.max(40, vh * vh / total);
+    thumb.style.height = h + 'px';
+    thumb.style.transform = 'translateY(' + (window.scrollY / (total - vh)) * (vh - h) + 'px)';
+    thumb.classList.add('is-on');
+    clearTimeout(hide);
+    hide = setTimeout(function () { thumb.classList.remove('is-on'); }, 800);
+  }, { passive: true });
+})();
+
 (function initNav() {
   var toggle = document.getElementById('nav-toggle');
   var dropdown = document.getElementById('nav-dropdown');

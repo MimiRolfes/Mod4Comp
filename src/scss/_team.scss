@@ -1,0 +1,79 @@
+/* TEAM — Sprecher als breite Karte, darunter alle PIs mit Hochformat-Foto */
+
+.team { background: var(--page); }
+.team .heading { font-size: 46px; margin-bottom: 56px; }
+
+.team-lead,
+.team-card {
+  position: relative;
+  border-radius: 20px;
+  background: var(--greige);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.team-lead:hover,
+.team-card:hover,
+.team-lead:focus-within,
+.team-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(11, 21, 48, 0.12);
+}
+
+/* ganze Karte klickbar, Link bleibt der Name */
+.team-name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.team-name a:focus-visible { outline: none; }
+.team-lead:has(a:focus-visible),
+.team-card:has(a:focus-visible) { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* Foto im Hochformat; ohne Foto rendert WordPress den Bildblock nicht -> Platzhalter-Fläche */
+.team-photo,
+.team-lead:not(:has(.team-photo))::before,
+.team-card:not(:has(.team-photo))::before {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background: rgba(11, 21, 48, 0.12);
+  overflow: hidden;
+}
+.team-lead:not(:has(.team-photo))::before,
+.team-card:not(:has(.team-photo))::before { content: ""; }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.team-lead {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: end;
+  padding: 16px 40px 16px 16px;
+  margin-bottom: 24px;
+  .label { margin-bottom: 10px; }
+  .team-name { margin-bottom: 6px; font-family: var(--fh); font-weight: 400; font-size: 34px; line-height: 1.15; }
+  .team-inst { font-size: 16px; }
+}
+.team-lead-text { padding-bottom: 24px; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+.team-card {
+  padding: 12px 12px 18px;
+  .team-photo, &::before { margin-bottom: 14px; }
+  .team-name { margin: 0 4px 4px; }
+  .team-inst { margin: 0 4px; }
+}
+
+.team-name { font-weight: 500; font-size: 15px; line-height: 1.35; }
+.team-inst { font-size: 13px; opacity: 0.75; }
+
+@media (max-width: 1000px) {
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+  .team-lead { grid-template-columns: 200px 1fr; gap: 28px; }
+}
+@media (max-width: 700px) {
+  .team .heading { font-size: 30px; margin-bottom: 36px; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .team-lead { grid-template-columns: 1fr; padding: 12px 12px 4px; gap: 18px; }
+  .team-lead .team-name { font-size: 26px; }
+  .team-lead-text { padding: 0 4px 20px; }
+}
