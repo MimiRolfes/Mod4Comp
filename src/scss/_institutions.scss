@@ -23,12 +23,12 @@
   padding: 24px;
   border-radius: 20px;
   background: var(--greige);
-  transition: transform var(--t), box-shadow var(--t);
+  transition: transform var(--t), box-shadow var(--t-glow);
 }
 .inst-card:hover,
 .inst-card:focus-within {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(11, 21, 48, 0.12);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .inst-logo img { height: 44px; width: auto; }

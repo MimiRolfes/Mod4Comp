@@ -95,3 +95,14 @@ function m4c_team_card( $photo, $name, $inst, $url = '#', $role = null ) {
 	m4c_block( $inst, 'p', 'team-inst' );
 	m4c_close();
 }
+
+/** Seitenkopf der Unterseiten: Bild, Pfad (z. B. "Mod4Comp / Mission"), Titel. */
+function m4c_page_head( $crumb, $title, $img ) {
+	m4c_open( 'page-head', 'section' );
+	m4c_image( $img, 'page-head-bg' );
+	m4c_open( 'container' );
+	m4c_i18n( 'Mod4Comp / ' . $crumb[0], 'Mod4Comp / ' . $crumb[1], 'p', 'page-crumb' );
+	m4c_i18n( $title[0], $title[1], 'h1', 'page-title' );
+	m4c_close();
+	m4c_close( 'section' );
+}

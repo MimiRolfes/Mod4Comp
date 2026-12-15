@@ -1,0 +1,82 @@
+/* MISSION — Einleitung zweispaltig, Anwendungsfelder als nummerierte Karte */
+
+.mission-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 520px);
+  gap: 80px;
+  align-items: start;
+}
+.mission-lead { font-size: 28px; line-height: 1.4; }
+.mission-text { font-size: 17px; line-height: 1.65; opacity: 0.85; }
+
+.mission-apps { margin-top: 120px; }
+.apps-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 420px);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 48px;
+  .heading { font-size: 46px; }
+}
+.apps-intro { font-size: 16px; line-height: 1.6; opacity: 0.8; }
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 24px;
+  border-radius: 20px;
+  background: var(--greige);
+  transition: transform var(--t), box-shadow var(--t-glow);
+}
+/* gleicher Hover wie Teamkarten */
+.app:hover,
+.app:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
+}
+.app-n { font-family: var(--fm); font-size: 13px; color: var(--green); }
+.app:nth-child(even) .app-n { color: var(--blue); }
+.app-title { margin: 28px 0 10px; font-family: var(--fh); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.app-arch {
+  font-family: var(--fm);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.app:nth-child(even) .app-arch { color: var(--blue); }
+.app-text { margin: 18px 0 24px; font-size: 15px; line-height: 1.6; opacity: 0.85; }
+.app-sps {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  a {
+    padding: 5px 12px;
+    border: 1px solid rgba(11, 21, 48, 0.3);
+    border-radius: 999px;
+    font-family: var(--fm);
+    font-size: 12px;
+    transition: background var(--t), color var(--t), border-color var(--t);
+  }
+  a:hover, a:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+}
+
+.mission-more { margin-top: 80px; }
+
+@media (max-width: 1000px) {
+  .mission-intro { grid-template-columns: 1fr; gap: 32px; }
+  .apps-head { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 700px) {
+  .mission-lead { font-size: 22px; }
+  .mission-apps { margin-top: 64px; }
+  .apps-head .heading { font-size: 30px; }
+  .apps-grid { grid-template-columns: 1fr; }
+  .app-title { font-size: 22px; }
+  .mission-more { margin-top: 48px; }
+}

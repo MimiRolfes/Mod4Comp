@@ -19,6 +19,9 @@
   --max: 1200px;
   --gutter: 48px;
   --t: 0.2s ease;
+  /* Karten-Hover: dunkelgrüner Tiefenschatten + leichter Leaf-Glow */
+  --card-hover-shadow: 0 14px 28px -10px rgba(36, 80, 15, 0.35), 0 0 22px rgba(116, 203, 0, 0.18);
+  --t-glow: 0.5s ease;
 }
 
 /* overscroll-behavior-x: kein "Zurück zur vorherigen Seite" beim seitlichen Wischen (Mac-Trackpad),
@@ -112,6 +115,8 @@ html[data-lang="de"] .lang-en { display: none; }
 .btn .wp-block-button__link:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .btn--leaf .wp-block-button__link { background: var(--leaf); color: var(--ink); }
 .btn--green .wp-block-button__link { background: var(--green); color: var(--paper); }
+/* dunkles Grün: 8 % Aufhellung wäre unsichtbar, daher stärker – wirkt dann wie beim Leaf-Button */
+.btn--green .wp-block-button__link:hover { filter: brightness(1.35); }
 
 .btn-link .wp-block-button__link {
   background: none;

@@ -16,5 +16,5 @@ function free(port) {
 	let port = Number(process.env.PORT) || 9488;
 	while (!(await free(port))) port++;
 	console.log(`Testserver: http://127.0.0.1:${port}  (Login admin / password)`);
-	spawn('npx', ['@wp-playground/cli@latest', 'server', '--mount=.:/wordpress/wp-content/themes/mod4comp', '--blueprint=blueprint-local.json', `--port=${port}`], { stdio: 'inherit', cwd: __dirname });
+	spawn('npx', ['@wp-playground/cli@3.1.68', 'server', '--mount=.:/wordpress/wp-content/themes/mod4comp', '--blueprint=blueprint-local.json', `--port=${port}`], { stdio: 'inherit', cwd: __dirname, shell: process.platform === 'win32' });
 })();

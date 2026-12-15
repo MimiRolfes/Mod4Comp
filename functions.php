@@ -42,6 +42,9 @@ function m4c_seed_content() {
 	if ( ! get_page_by_path( 'home' ) ) {
 		wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'home', 'post_title' => 'Home', 'post_content' => m4c_pattern_content( 'mod4comp/home' ) ) );
 	}
+	if ( ! get_page_by_path( 'mission' ) ) {
+		wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'mission', 'post_title' => 'Mission', 'post_content' => m4c_pattern_content( 'mod4comp/mission' ) ) );
+	}
 	$parent = get_page_by_path( 'subprojects' );
 	if ( ! $parent ) {
 		$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'subprojects', 'post_title' => 'Subprojects' ) );

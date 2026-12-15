@@ -93,3 +93,36 @@
     });
   });
 })();
+
+/* Leichter Tilt: Karte neigt sich zur Ecke, der die Maus am nächsten ist.
+   Maße beim Betreten einmal messen (gekippte Karte würde sonst ihr eigenes Rechteck verändern
+   und zittern), Bewegung per requestAnimationFrame weich nachziehen. */
+(function initTilt() {
+  if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  var MAX = 4; // Grad
+  document.querySelectorAll('.app').forEach(function (card) {
+    var rect, sx = 0, sy = 0, tx = 0, ty = 0, x = 0, y = 0, lift = 0, tl = 0, raf = 0;
+    function frame() {
+      x += (tx - x) * 0.15;
+      y += (ty - y) * 0.15;
+      lift += (tl - lift) * 0.15;
+      card.style.transform = 'perspective(900px) translateY(' + (-3 * lift).toFixed(2) + 'px) rotateX(' + (-y * 2 * MAX).toFixed(2) + 'deg) rotateY(' + (x * 2 * MAX).toFixed(2) + 'deg)';
+      if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tl - lift) > 0.001) { raf = requestAnimationFrame(frame); }
+      else { raf = 0; if (!tl) card.style.transform = ''; }
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    card.addEventListener('mouseenter', function () {
+      card.style.transition = 'box-shadow var(--t-glow)'; // Transform übernimmt das Skript
+      rect = card.getBoundingClientRect();
+      sx = window.scrollX; sy = window.scrollY;
+      tl = 1; kick();
+    });
+    card.addEventListener('mousemove', function (e) {
+      // Scrollen seit dem Betreten ausgleichen, ohne neu zu messen
+      tx = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left + window.scrollX - sx) / rect.width - 0.5));
+      ty = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top + window.scrollY - sy) / rect.height - 0.5));
+      kick();
+    });
+    card.addEventListener('mouseleave', function () { tx = ty = tl = 0; kick(); });
+  });
+})();
