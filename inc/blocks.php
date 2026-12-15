@@ -48,9 +48,8 @@ function m4c_i18n( $en, $de, $tag = 'p', $class = '' ) {
 }
 
 /**
- * Bild-Block. Fehlt die Datei (Moodboard-Bilder mit ungeklärter Lizenz sind
- * nicht im Repo, siehe .gitignore), entsteht ein leerer Platzhalter, den man
- * im Editor per Mediathek füllt.
+ * Bild-Block. Fehlt die Datei, entsteht ein leerer Platzhalter, den man im
+ * Editor per Mediathek füllt.
  */
 function m4c_image( $rel, $class, $alt = '' ) {
 	$has = file_exists( get_template_directory() . '/' . $rel );
